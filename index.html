@@ -1,0 +1,11 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spotify Auth</title>
+<p>Your authorization code:</p>
+<textarea id="c" readonly rows="6" style="width:100%;font-size:16px"></textarea><br>
+<button id="b" style="font-size:20px;padding:12px">Copy to Clipboard</button>
+<script>
+const code = new URLSearchParams(location.search).get('code') || 'No code found';
+c.value = code;
+b.onclick = () => navigator.clipboard.writeText(code).then(() => b.textContent = 'Copied!');
+</script>
